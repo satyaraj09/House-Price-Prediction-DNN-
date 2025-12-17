@@ -1,0 +1,8 @@
+services:
+  house-price-app:
+    image: house-price-app:latest
+    container_name: house-price-app
+    ports:
+      - "8000:8000"
+      - "8501:8501"
+    command: sh -c "uvicorn api.main:app --host 0.0.0.0 --port 8000 & streamlit run app.py --server.port 8501 --server.address 0.0.0.0"
